@@ -1,5 +1,8 @@
 package model;
 
+/**
+ * Latihan penguatan Pertemuan 6: subtype baru tanpa mengubah loop polimorfik.
+ */
 public class Admin extends Orang {
     private String role;
 
@@ -8,11 +11,14 @@ public class Admin extends Orang {
         setRole(role);
     }
 
-    public String getRole() { return role; }
+    public String getRole() {
+        return role;
+    }
 
-    public void setRole(String role) {
-        if (role == null || role.trim().isEmpty())
-            throw new IllegalArgumentException("Role wajib diisi");
+    public final void setRole(String role) {
+        if (role == null || role.trim().isEmpty()) {
+            throw new IllegalArgumentException("Role admin wajib diisi");
+        }
         this.role = role.trim();
     }
 

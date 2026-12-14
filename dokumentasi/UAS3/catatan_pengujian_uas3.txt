@@ -1,0 +1,119 @@
+=====================================================================
+CATATAN PENGUJIAN UAS III
+Fitur Modul Kehadiran
+Mata Kuliah : Pemrograman Berorientasi Objek (3 SKS)
+Project     : SIKURSUS Desktop - Sistem Informasi Manajemen Kursus
+              & Pelatihan
+=====================================================================
+Nama    : Salman Al-Zikri
+NIM     : 2924014
+Kelas   : 5A
+Prodi   : Informatika
+Tanggal : 14 Desember 2026
+Tools   : NetBeans 8.2 (Maven, JDK 1.8), Java Swing, JDBC,
+          XAMPP (MySQL/MariaDB), phpMyAdmin
+
+---------------------------------------------------------------------
+A. RINGKASAN FITUR
+---------------------------------------------------------------------
+
+Modul Kehadiran digunakan untuk mencatat kehadiran peserta pada setiap
+pertemuan kelas. Modul ini ditambahkan ke project SIKURSUS Desktop tanpa
+menghapus fitur yang sudah berjalan.
+
+1. Tabel baru "kehadiran" pada database db_sikursus:
+   - id_kehadiran    (primary key, auto increment)
+   - id_pendaftaran  (foreign key ke tabel pendaftaran)
+   - pertemuan       (pertemuan ke-)
+   - tanggal         (DATE)
+   - status          (HADIR / IZIN / SAKIT / ALPA)
+   - keterangan      (teks)
+
+2. File baru pada struktur project:
+   - model/Kehadiran.java        : object data kehadiran
+   - dao/KehadiranDAO.java       : seluruh SQL (insert, update, delete,
+                                   select JOIN, daftar pendaftaran)
+   - view/KehadiranFrame.java    : form Kehadiran
+   - view/DashboardFrame.java    : ditambah menu Transaksi > Kehadiran
+
+3. Form Kehadiran berisi: Peserta/Pendaftaran, Pertemuan, Tanggal,
+   Status, Keterangan, serta tombol Simpan, Ubah, Hapus, dan Reset.
+   Data ditampilkan pada JTable.
+
+4. Form dibuka melalui WindowManager sehingga tidak terbuka berganda
+   dan menutup form tidak menutup Dashboard.
+
+---------------------------------------------------------------------
+B. HASIL PENGUJIAN
+---------------------------------------------------------------------
+
+ID   | Skenario                               | Hasil    | Keterangan
+-----+----------------------------------------+----------+----------------------------
+K01  | Buka Transaksi > Kehadiran             | Berhasil | Form tampil, Dashboard
+     |                                        |          | tetap aktif
+K02  | Klik menu Kehadiran berkali-kali       | Berhasil | Hanya satu jendela
+     |                                        |          | Kehadiran terbuka
+K03  | Simpan data kehadiran baru             | Berhasil | Data muncul di tabel form
+     |                                        |          | dan di tabel kehadiran
+     |                                        |          | (phpMyAdmin)
+K04  | Pilih baris tabel, ubah status,        | Berhasil | Data berubah pada tabel dan
+     | klik Ubah                              |          | database
+K05  | Pilih baris tabel, klik Hapus          | Berhasil | Muncul konfirmasi, data
+     |                                        |          | terhapus
+K06  | Klik Reset                             | Berhasil | Form kembali ke nilai awal
+K07  | Isi tanggal dengan format salah        | Berhasil | Muncul pesan format tanggal
+     |                                        |          | harus yyyy-MM-dd, data tidak
+     |                                        |          | tersimpan
+K08  | Klik Ubah/Hapus tanpa memilih baris    | Berhasil | Muncul pesan "Pilih data
+     |                                        |          | pada tabel dulu"
+K09  | Login sebagai operator, buka Kehadiran | Berhasil | Menu aktif dan dapat dipakai
+K10  | Tutup form Kehadiran dengan tombol X   | Berhasil | Dashboard tetap hidup
+K11  | Uji ulang fitur lama (Peserta,         | Berhasil | Seluruh fitur lama masih
+     | Pendaftaran, Pembayaran, Laporan,      |          | berjalan normal
+     | Cetak)                                 |          |
+
+Ringkasan: 11 skenario diuji, 11 berhasil, 0 gagal.
+
+---------------------------------------------------------------------
+C. KENDALA YANG DITEMUI DAN PENYELESAIANNYA
+---------------------------------------------------------------------
+
+1. Form Kehadiran awalnya dirancang lewat GUI Builder (JFrame Form),
+   tetapi sebagian form pada project ini tidak memiliki tab Design.
+   Penyelesaian: KehadiranFrame dibuat sepenuhnya lewat kode (layout
+   dan event ditulis manual) sehingga tidak bergantung pada file .form.
+
+2. DashboardFrame pada project dibuat lewat kode, bukan GUI Builder.
+   Penyelesaian: menu Kehadiran ditambahkan lewat kode
+   (JMenuItem miKehadiran, trx.add(miKehadiran), dan aksi
+   WindowManager.open).
+---------------------------------------------------------------------
+D. KESIMPULAN
+---------------------------------------------------------------------
+
+Modul Kehadiran berhasil dikembangkan dan terintegrasi dengan project
+SIKURSUS Desktop. Pencatatan kehadiran peserta per pertemuan dapat
+disimpan, diubah, dihapus, dan direset melalui form Kehadiran, dengan
+data tersimpan pada tabel kehadiran di database db_sikursus.
+
+Prinsip struktur project tetap dipatuhi: SQL berada di KehadiranDAO
+(bukan di JFrame), data dibawa melalui model Kehadiran, dan tampilan
+berada di view. Peserta dipilih melalui relasi ke tabel pendaftaran
+sehingga data kehadiran selalu terkait dengan pendaftaran yang valid.
+Fitur yang sudah ada sebelumnya tidak dihapus dan tetap berjalan.
+
+Pengembangan lanjutan yang dapat dilakukan: laporan rekap kehadiran
+dengan JasperReports, filter kehadiran per peserta atau per
+pertemuan, serta validasi agar peserta tidak tercatat dua kali pada
+pertemuan yang sama.
+
+---------------------------------------------------------------------
+E. DAFTAR BUKTI
+---------------------------------------------------------------------
+
+01_struktur_tabel_kehadiran.png - Struktur tabel kehadiran (phpMyAdmin)
+02_menu_kehadiran.png           - Menu Transaksi > Kehadiran di Dashboard
+03_form_kehadiran.png           - Form Kehadiran berisi data
+04_data_phpmyadmin.png          - Isi tabel kehadiran (Browse)
+05_struktur_project.png         - Kehadiran.java, KehadiranDAO.java,
+                                  KehadiranFrame.java di NetBeans

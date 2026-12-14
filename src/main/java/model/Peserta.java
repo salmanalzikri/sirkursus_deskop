@@ -1,46 +1,61 @@
 package model;
 
-public class Peserta {
-    private int id;
+public class Peserta extends Orang {
     private String nim;
-    private String nama;
     private String jenisKelamin;
     private String prodi;
-    private String noHp;
     private String email;
 
-    // Default empty constructor (Required!)
-    public Peserta() {
+    public Peserta() {}
+
+    public Peserta(int id, String nama, String jenisKelamin, String prodi,
+                   String noHp, String email, String nim) {
+        super(id, nama, noHp);
+        setNim(nim);
+        setJenisKelamin(jenisKelamin);
+        setProdi(prodi);
+        setEmail(email);
     }
 
-    public Peserta(int id, String nim, String nama, String jenisKelamin, String prodi, String noHp, String email) {
-        this.id = id;
-        this.nim = nim;
-        this.nama = nama;
-        this.jenisKelamin = jenisKelamin;
-        this.prodi = prodi;
-        this.noHp = noHp;
-        this.email = email;
+    // Konstruktor kompatibilitas untuk praktikum P5/P6 lama.
+    public Peserta(int id, String nama, String noHp, String nim, String prodi) {
+        this(id, nama, "L", prodi, noHp,
+                (nim == null ? "" : nim.trim()) + "@example.test", nim);
     }
-
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
 
     public String getNim() { return nim; }
-    public void setNim(String nim) { this.nim = nim; }
-
-    public String getNama() { return nama; }
-    public void setNama(String nama) { this.nama = nama; }
+    public final void setNim(String nim) {
+        if (nim == null || nim.trim().isEmpty()) throw new IllegalArgumentException("NIM wajib diisi");
+        this.nim = nim.trim();
+    }
 
     public String getJenisKelamin() { return jenisKelamin; }
-    public void setJenisKelamin(String jenisKelamin) { this.jenisKelamin = jenisKelamin; }
+    public final void setJenisKelamin(String jenisKelamin) {
+        String value = jenisKelamin == null ? "" : jenisKelamin.trim().toUpperCase();
+        if (!"L".equals(value) && !"P".equals(value)) {
+            throw new IllegalArgumentException("Jenis kelamin harus L atau P");
+        }
+        this.jenisKelamin = value;
+    }
 
     public String getProdi() { return prodi; }
-    public void setProdi(String prodi) { this.prodi = prodi; }
+    public final void setProdi(String prodi) {
+        if (prodi == null || prodi.trim().isEmpty()) throw new IllegalArgumentException("Prodi wajib diisi");
+        this.prodi = prodi.trim();
+    }
 
-    public String getNoHp() { return noHp; }
-    public void setNoHp(String noHp) { this.noHp = noHp; }
+    public String getEmail() { return email == null ? "" : email; }
+    public final void setEmail(String email) {
+        String value = email == null ? "" : email.trim();
+        if (!value.isEmpty() && !value.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            throw new IllegalArgumentException("Format email tidak valid");
+        }
+        this.email = value;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    @Override
+    public String getInfo() {
+        return "PESERTA | " + super.getInfo() + " | NIM: " + getNim()
+                + " | JK: " + getJenisKelamin() + " | Prodi: " + getProdi();
+    }
 }
